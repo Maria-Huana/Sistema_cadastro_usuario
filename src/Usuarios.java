@@ -11,6 +11,14 @@ public class Usuarios {
     }
 
     public String usuarioCadastrado(){
-        return ("Nome : "+name+ " " + "Idade : "+idade);
+        return ("Nome : "+this.name+ " " + "Idade : "+this.idade );
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public int getIdade() {
+        return idade;
     }
 }

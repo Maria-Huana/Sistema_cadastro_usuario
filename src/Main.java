@@ -9,6 +9,8 @@ public class Main {
 
     public static void main(String[] args) {
         List<Usuarios> usuariosList = new ArrayList<>();
+
+
         int sair = 0;
         Scanner leia = new Scanner(System.in);
         int opcao = 0;
@@ -18,7 +20,7 @@ public class Main {
         1- cadastrar usuario **
         2- listar usuario
         3- finalizar codigo
-
+        4- buscar usuario pelo nome
             se não selecionado o 3 sair  continua o jogo
 
             criar classe usuario **
@@ -30,8 +32,10 @@ public class Main {
             System.out.println(" \n *** MENU *** \n");
             System.out.println(" 1 - cadastrar usuario \n");
             System.out.println(" 2 - listar usuario \n");
-            System.out.println(" 3-  sair \n");
+            System.out.println(" 3 - buscar usuario \n");
+            System.out.println(" 4-  sair \n");
             opcao = leia.nextInt();
+            leia.nextLine();
 
             switch (opcao){
                 case 1 :
@@ -52,6 +56,7 @@ public class Main {
                    }
                    break;
                    case 2 :
+                       System.out.println("Lista de usuario \n");
                        for (Usuarios usuario : usuariosList) {
                            System.out.println(usuario.usuarioCadastrado());
                        }
@@ -59,8 +64,30 @@ public class Main {
                    break;
 
                    case 3 :
-                       sair =3;
+                       String busca = leia.nextLine();
+                      //implementar a busca por nome
+                      /*
+                        pegar a lista de usuarios
+                        percorrer ela verificando quem tem o mesmo nome
+                        1- ler o nome a ser pesquisado
+                        2- abrir a lista e filtrar os nomes
+                        3- retornar o usuario cadastrado
+                       */
+
+                      for (Usuarios usuario : usuariosList) {
+
+                           if(usuario.getName().equals(busca)){
+                               //System.out.println("usuario encontrado \n");
+                               System.out.println(usuario.usuarioCadastrado());
+                           }
+
+                       }
+
                    break;
+
+                   case 4 :
+                    sair = 3;
+                    break;
             }
 
         }
